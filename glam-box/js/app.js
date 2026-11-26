@@ -4,6 +4,7 @@
  */
 
 document.addEventListener('DOMContentLoaded', () => {
+  initDeviceDetection();
   initNavbar();
   initLiveStatus();
   initGallery();
@@ -12,6 +13,49 @@ document.addEventListener('DOMContentLoaded', () => {
   initReviewModal();
   initLightbox();
 });
+
+/* ----------------------------------------------------
+   0. Automatic Device Detection & Adaptive Viewport
+----------------------------------------------------- */
+function initDeviceDetection() {
+  function detectAndApplyDevice() {
+    const ua = navigator.userAgent || '';
+    const width = window.innerWidth || document.documentElement.clientWidth;
+    const isTouch = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
+    const isMobileUA = /Android|webOS|iPhone|iPod|BlackBerry|IEMobile|Opera Mini/i.test(ua);
+    const isTabletUA = /iPad|Tablet|PlayBook|Silk/i.test(ua) || (isTouch && width >= 600 && width <= 1024);
+
+    const docEl = document.documentElement;
+
+    // Reset prior device classes
+    docEl.classList.remove('is-mobile', 'is-tablet', 'is-desktop', 'touch-device', 'no-touch');
+
+    if (isTouch) {
+      docEl.classList.add('touch-device');
+    } else {
+      docEl.classList.add('no-touch');
+    }
+
+    if (width <= 600 || (isMobileUA && !isTabletUA)) {
+      docEl.classList.add('is-mobile');
+    } else if (width <= 1024 || isTabletUA) {
+      docEl.classList.add('is-tablet');
+    } else {
+      docEl.classList.add('is-desktop');
+    }
+
+    // Dynamic viewport height calculation (fixes mobile URL bar shift)
+    const vh = window.innerHeight * 0.01;
+    document.documentElement.style.setProperty('--vh', `${vh}px`);
+  }
+
+  detectAndApplyDevice();
+
+  window.addEventListener('resize', detectAndApplyDevice, { passive: true });
+  window.addEventListener('orientationchange', () => {
+    setTimeout(detectAndApplyDevice, 150);
+  });
+}
 
 /* ----------------------------------------------------
    1. Navbar & Scrolling
@@ -24,35 +68,49 @@ function initNavbar() {
 
   // Sticky header background
   window.addEventListener('scroll', () => {
-    if (window.scrollY > 40) {
+    if (window.scrollY > 30) {
       header.classList.add('scrolled');
     } else {
       header.classList.remove('scrolled');
     }
-  });
+  }, { passive: true });
 
   // Mobile menu toggle
   if (mobileToggle && navMenu) {
-    mobileToggle.addEventListener('click', () => {
-      navMenu.classList.toggle('active');
+    const toggleMenu = (open) => {
+      const willOpen = typeof open === 'boolean' ? open : !navMenu.classList.contains('active');
+      navMenu.classList.toggle('active', willOpen);
       const icon = mobileToggle.querySelector('i');
       if (icon) {
-        if (navMenu.classList.contains('active')) {
-          icon.className = 'fa-solid fa-xmark';
-        } else {
-          icon.className = 'fa-solid fa-bars';
-        }
+        icon.className = willOpen ? 'fa-solid fa-xmark' : 'fa-solid fa-bars';
       }
+    };
+
+    mobileToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleMenu();
     });
 
     // Close mobile menu when clicking a link
     navLinks.forEach(link => {
       link.addEventListener('click', () => {
-        navMenu.classList.remove('active');
-        const icon = mobileToggle.querySelector('i');
-        if (icon) icon.className = 'fa-solid fa-bars';
+        toggleMenu(false);
       });
     });
+
+    // Close mobile menu when clicking outside
+    document.addEventListener('click', (e) => {
+      if (navMenu.classList.contains('active') && !header.contains(e.target)) {
+        toggleMenu(false);
+      }
+    });
+
+    // Auto-close on resize to desktop
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 768 && navMenu.classList.contains('active')) {
+        toggleMenu(false);
+      }
+    }, { passive: true });
   }
 }
 

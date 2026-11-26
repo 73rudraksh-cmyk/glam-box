@@ -2,7 +2,10 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+  <meta name="theme-color" content="#411024">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <title>Glam Box | Luxury Cosmetic Store | Kaushalpuri, Lucknow</title>
   <meta name="description" content="Glam Box is Lucknow's boutique cosmetic store located near P.S Lawn, Kaushalpuri. Discover authentic makeup brands, luxury skincare, bridal beauty & perfumes.">
   
@@ -27,16 +30,16 @@
           <i class="fa-solid fa-door-closed"></i>
           <span>Checking Status...</span>
         </div>
-        <span>•</span>
-        <span><i class="fa-solid fa-location-dot gold-star"></i> Near P.S Lawn, Kaushalpuri, Lucknow</span>
-        <span>•</span>
-        <span><i class="fa-solid fa-clock gold-star"></i> 11:00 AM – 8:30 PM</span>
+        <span class="top-bar-divider">•</span>
+        <span class="top-bar-location"><i class="fa-solid fa-location-dot gold-star"></i> Near P.S Lawn, Kaushalpuri, Lucknow</span>
+        <span class="top-bar-divider">•</span>
+        <span class="top-bar-hours"><i class="fa-solid fa-clock gold-star"></i> 11:00 AM – 8:30 PM</span>
       </div>
       <div class="top-bar-right">
-        <span>Call or WhatsApp:</span>
-        <a href="tel:8738950652"><i class="fa-solid fa-phone"></i> 8738950652</a>
-        <span>•</span>
-        <a href="https://wa.me/918738950652?text=Hi!!%20I%20am%20your%20Glam%20box%20customer,%20can%20you%20please%20solve%20my%20query:%20" target="_blank"><i class="fa-brands fa-whatsapp" style="color: #25D366;"></i> WhatsApp</a>
+        <span class="top-bar-call-label">Call / WhatsApp:</span>
+        <a href="tel:8738950652" class="top-bar-phone"><i class="fa-solid fa-phone"></i> 8738950652</a>
+        <span class="top-bar-divider">•</span>
+        <a href="https://wa.me/918738950652?text=Hi!!%20I%20am%20your%20Glam%20box%20customer,%20can%20you%20please%20solve%20my%20query:%20" target="_blank" class="top-bar-wa"><i class="fa-brands fa-whatsapp" style="color: #25D366;"></i> WhatsApp</a>
       </div>
     </div>
   </div>
@@ -63,18 +66,37 @@
           <li><a href="#gallery" class="nav-link">Store Gallery</a></li>
           <li><a href="#reviews" class="nav-link">Reviews</a></li>
           <li><a href="#visit" class="nav-link">Visit & Contact</a></li>
+          <li class="mobile-nav-cta">
+            <a href="https://wa.me/918738950652?text=Hi!!%20I%20am%20your%20Glam%20box%20customer,%20can%20you%20please%20solve%20my%20query:%20" target="_blank" class="btn btn-primary btn-block">
+              <i class="fa-brands fa-whatsapp"></i> Chat On WhatsApp
+            </a>
+          </li>
+          <li class="mobile-nav-cta">
+            <a href="tel:8738950652" class="btn btn-outline btn-block">
+              <i class="fa-solid fa-phone"></i> Call 8738950652
+            </a>
+          </li>
         </ul>
       </nav>
 
-      <div class="nav-actions">
-        <a href="https://wa.me/918738950652?text=Hi!!%20I%20am%20your%20Glam%20box%20customer,%20can%20you%20please%20solve%20my%20query:%20" target="_blank" class="btn btn-primary">
-          <i class="fa-brands fa-whatsapp"></i> Chat On WhatsApp
+      <div class="header-right-actions">
+        <!-- Direct Quick WhatsApp Button for Mobile/Tablet Screens -->
+        <a href="https://wa.me/918738950652?text=Hi!!%20I%20am%20your%20Glam%20box%20customer,%20can%20you%20please%20solve%20my%20query:%20" target="_blank" class="mobile-header-wa" aria-label="WhatsApp Us">
+          <i class="fa-brands fa-whatsapp"></i> <span>WhatsApp</span>
         </a>
-      </div>
 
-      <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle Navigation">
-        <i class="fa-solid fa-bars"></i>
-      </button>
+        <!-- Desktop WhatsApp CTA -->
+        <div class="nav-actions">
+          <a href="https://wa.me/918738950652?text=Hi!!%20I%20am%20your%20Glam%20box%20customer,%20can%20you%20please%20solve%20my%20query:%20" target="_blank" class="btn btn-primary">
+            <i class="fa-brands fa-whatsapp"></i> Chat On WhatsApp
+          </a>
+        </div>
+
+        <!-- Mobile Hamburger Toggle -->
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle Navigation">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -737,7 +759,7 @@
             <a href="https://wa.me/918738950652?text=Hi!!%20I%20am%20your%20Glam%20box%20customer,%20can%20you%20please%20solve%20my%20query:%20" target="_blank" class="btn btn-outline" style="border-color: #25D366; color: #15803d;">
               <i class="fa-brands fa-whatsapp"></i> WhatsApp
             </a>
-            <a href="https://www.google.com/maps/search/Kaushalpuri+Lucknow+P.S+Lawn" target="_blank" class="btn btn-gold">
+            <a href="https://www.google.com/maps/search/P.S.+Lawn+Khargapur+Lucknow" target="_blank" class="btn btn-gold">
               <i class="fa-solid fa-location-arrow"></i> Google Maps
             </a>
           </div>
@@ -750,15 +772,15 @@
               <h4>Find Our Location</h4>
               <p>Near P.S Lawn, Kaushalpuri, Lucknow</p>
             </div>
-            <a href="https://www.google.com/maps/search/Kaushalpuri+Lucknow+near+P.S+Lawn" target="_blank" class="btn btn-outline" style="background:#FFF; font-size:0.8rem; padding: 6px 14px;">
+            <a href="https://www.google.com/maps/search/P.S.+Lawn+Khargapur+Lucknow" target="_blank" class="btn btn-outline" style="background:#FFF; font-size:0.8rem; padding: 6px 14px;">
               <i class="fa-solid fa-arrow-up-right-from-square"></i> Open In App
             </a>
           </div>
 
           <div class="map-iframe-container">
-            <!-- Google Maps Embed centered on Kaushalpuri Lucknow -->
+            <!-- Google Maps Embed centered on P.S. Lawn, Khargapur, Lucknow -->
             <iframe 
-              src="https://maps.google.com/maps?q=Kaushalpuri,%20Lucknow,%20Uttar%20Pradesh&t=&z=15&ie=UTF8&iwloc=&output=embed" 
+              src="https://maps.google.com/maps?q=P.S.+Lawn,+Khargapur,+Lucknow&t=&z=16&ie=UTF8&iwloc=&output=embed" 
               title="Glam Box Cosmetic Store Location Map" 
               loading="lazy" 
               allowfullscreen>
